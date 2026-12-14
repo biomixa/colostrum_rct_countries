@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "colostrum_rct_countries"
+
+arg = ARGV.join(" ").strip
+if arg.empty?
+  puts "Bovine colostrum RCTs in humans by first-author country (PubMed, #{ColostrumRctCountries::RETRIEVED})"
+  ColostrumRctCountries.countries.each { |c, n| puts format("%-18s %3d", c, n) }
+else
+  list = ColostrumRctCountries.by_country(arg)
+  abort "No trials for #{arg}" if list.empty?
+  list.each { |t| puts "#{t.year}  #{t.journal}  #{t.title}  #{t.pubmed_url}" }
+end
